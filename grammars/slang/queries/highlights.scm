@@ -2,7 +2,7 @@
 
 ; cpp
 ((identifier) @variable.member
-  (#match? @variable.member "^m_.*$"))
+  (#lua-match? @variable.member "^m_.*$"))
 
 (parameter_declaration
   declarator: (reference_declarator) @variable.parameter)
@@ -25,7 +25,7 @@
   (field_identifier) @variable.member)
 
 (field_initializer
-  (field_identifier) @property)
+  (field_identifier) @variable.member)
 
 (function_declarator
   declarator: (field_identifier) @function.method)
@@ -39,7 +39,7 @@
 (namespace_identifier) @module
 
 ((namespace_identifier) @type
-  (#match? @type "^[%u]"))
+  (#lua-match? @type "^[%u]"))
 
 (case_statement
   value: (qualified_identifier
@@ -157,27 +157,27 @@
 ((function_declarator
   (qualified_identifier
     (identifier) @constructor))
-  (#match? @constructor "^%u"))
+  (#lua-match? @constructor "^%u"))
 
 ((call_expression
   function: (identifier) @constructor)
-  (#match? @constructor "^%u"))
+  (#lua-match? @constructor "^%u"))
 
 ((call_expression
   function: (qualified_identifier
     name: (identifier) @constructor))
-  (#match? @constructor "^%u"))
+  (#lua-match? @constructor "^%u"))
 
 ((call_expression
   function: (field_expression
     field: (field_identifier) @constructor))
-  (#match? @constructor "^%u"))
+  (#lua-match? @constructor "^%u"))
 
 ; constructing a type in an initializer list: Constructor ():  **SuperType (1)**
 ((field_initializer
   (field_identifier) @constructor
   (argument_list))
-  (#match? @constructor "^%u"))
+  (#lua-match? @constructor "^%u"))
 
 ; Constants
 (this) @variable.builtin
@@ -204,11 +204,16 @@
   "decltype"
   "explicit"
   "friend"
-  "override"
   "using"
   "requires"
   "constexpr"
 ] @keyword
+
+(using_declaration
+  "using" @keyword.import)
+
+(alias_declaration
+  "using" @keyword.type)
 
 [
   "class"
@@ -216,6 +221,7 @@
   "template"
   "typename"
   "concept"
+  "interface"
 ] @keyword.type
 
 [
@@ -230,6 +236,7 @@
   "protected"
   "final"
   "virtual"
+  "override"
 ] @keyword.modifier
 
 [
@@ -294,7 +301,7 @@
 ] @keyword.modifier
 
 ((identifier) @variable.builtin
-  (#match? @variable.builtin "^SV_"))
+  (#lua-match? @variable.builtin "^SV_"))
 
 (hlsl_attribute) @attribute
 
@@ -311,7 +318,6 @@
 ] @type.builtin
 
 [
-  "interface"
   "extension"
   "property"
   "associatedtype"
