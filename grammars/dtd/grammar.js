@@ -7,7 +7,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-import * as c from '../common/common.mjs';
+import * as c from './_parent/common/common.mjs';
 
 const O = optional;
 
